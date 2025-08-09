@@ -1,0 +1,58 @@
+service: ${project_name}
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  timeout: 30
+  logs:
+    restApi: false
+    httpApi: false
+    lambda: false
+  environment: ${self:custom.stages.${self:provider.stage}.environment}
+
+plugins:
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: true       # Build deps in Amazon Linux container
+    slim: true               # Remove unnecessary files
+    strip: true              # Strip debug symbols to shrink size
+    noDeploy:
+      - boto3
+      - botocore
+      - s3transfer
+
+  stages:
+    dev:
+      environment:
+        MODE: Dev
+
+    prod:
+      environment:
+        MODE: Prod
+
+package:
+  individually: true
+  patterns:
+    - '!node_modules/**'
+    - '!__pycache__/**'
+    - '!*.log'
+    - '!tests/**'
+    - '!migrations/**'
+    - '!*.md'
+    - '!.git/**'
+
+functions:
+  app:
+    handler: ${project_name}.wsgi_handler.handler
+    events:
+      - http:
+          path: /
+          method: any
+      - http:
+          path: '{proxy+}'
+          method: any

@@ -1,0 +1,13 @@
+name: Deploy to dev lambda function
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  call-workflow:
+    uses: ./.github/workflows/deployer.yml
+    with:
+      stage: dev
+    secrets: inherit

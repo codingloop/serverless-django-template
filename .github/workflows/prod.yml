@@ -1,0 +1,13 @@
+name: Deploy to prod lambda function
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  call-workflow:
+    uses: ./.github/workflows/deployer.yml
+    with:
+      stage: prod
+    secrets: inherit
