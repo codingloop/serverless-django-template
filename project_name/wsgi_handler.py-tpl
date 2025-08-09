@@ -3,7 +3,7 @@ from io import BytesIO
 from urllib.parse import unquote
 
 # Import your Django WSGI app
-from ${project_name}.wsgi import application
+from {{project_name}}.wsgi import application
 
 def lambda_handler(event, context):
     # Adapt API Gateway event to WSGI environ dict

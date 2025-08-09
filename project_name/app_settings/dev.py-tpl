@@ -1,4 +1,4 @@
-from ${project_name}.app_settings.base import BaseSettings
+from {{project_name}}.app_settings.base import BaseSettings
 from common.utils.singleton import Singleton
 
 
